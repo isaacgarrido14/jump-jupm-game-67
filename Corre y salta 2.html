@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corre y salta 2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef6ff;--ink:#1c2a4a;--card:#fff;--line:#d3e0f2;--coin:#ffc933;--navy:#1c2a4a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1830;--ink:#fff;--card:#1c2a4a;--line:#2c3d66}}
+:root[data-theme="dark"]{--bg:#0f1830;--ink:#fff;--card:#1c2a4a;--line:#2c3d66}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Fredoka,system-ui,sans-serif;line-height:1.5}
+.hero{background:linear-gradient(160deg,#1c2a4a,#2f4f8f 60%,#5aa7d8);color:#fff;text-align:center;padding:64px 20px 72px}
+.hero h1{font-size:clamp(40px,9vw,76px);margin:0 0 8px;line-height:1.05}
+.hero p{font-size:clamp(18px,3.5vw,24px);margin:0 auto 28px;max-width:560px;opacity:.92}
+.btn{display:inline-block;background:var(--coin);color:#2a2100;font-weight:600;font-size:22px;text-decoration:none;padding:14px 38px;border-radius:16px;box-shadow:0 5px 0 #c99a0a}
+.btn:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c99a0a}
+.small{display:block;margin-top:14px;font-size:14px;opacity:.8}
+main{max-width:980px;margin:0 auto;padding:44px 20px}
+h2{font-size:30px;margin:0 0 18px}
+section{margin-bottom:52px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.card b{font-size:34px;color:#e0a400;display:block;line-height:1.1}
+.card h3{margin:2px 0 4px;font-size:19px}
+.card p{margin:0;opacity:.85;font-size:15px}
+.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:12px}
+.ch{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 6px;text-align:center;font-size:15px}
+.ch i{display:block;width:46px;height:46px;border-radius:14px;margin:0 auto 8px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+kbd{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:2px 10px;font:inherit;font-size:15px;margin:2px}
+.end{text-align:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:34px 20px}
+footer{text-align:center;padding:10px 20px 40px;font-size:14px;opacity:.7}
+h2{scroll-margin-top:70px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navy);display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px}
+nav a{color:#fff;text-decoration:none;font-size:15px;padding:6px 12px;border-radius:10px}
+nav a:hover{background:#2c3d66}
+.w{border-radius:16px;padding:16px;color:#fff;font-weight:600;font-size:19px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.w small{display:block;font-weight:400;font-size:14px;opacity:.92}
+details{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;font-size:18px}
+details p{margin:8px 0 0;opacity:.88}
+.tag{display:inline-block;background:var(--coin);color:#2a2100;border-radius:8px;padding:0 8px;font-size:13px;font-weight:600;margin-bottom:6px}
+.lead{margin:-8px 0 18px;opacity:.85}
+.shopbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.shopbar label{font-weight:600}
+.shopbar input{font:inherit;width:120px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-left:8px}
+#flt{display:flex;flex-wrap:wrap;gap:6px}
+#flt button{font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer}
+#flt button.on{background:var(--coin);color:#2a2100;border-color:var(--coin)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-bottom:22px}
+.sc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center;display:flex;flex-direction:column;gap:3px;align-items:center}
+.sc.ok{border-color:#3aa83a}
+.sc i{width:46px;height:46px;border-radius:14px;border:2px solid var(--line)}
+.sc .pr{font-weight:600}
+.sc small{opacity:.8}
+button:focus-visible,input:focus-visible{outline:3px solid #e0a400;outline-offset:2px}
+</style>
+</head>
+<body>
+<nav><a href="#que">Qué hay</a><a href="#mundos">Mundos</a><a href="#obstaculos">Obstáculos</a><a href="#poderes">Poderes</a><a href="#personajes">Personajes</a><a href="#tienda">Tienda</a><a href="#como">Cómo se juega</a><a href="#faq">Preguntas</a></nav>
+<header class="hero">
+<h1>Corre y salta 2</h1>
+<p>Corre por escenarios en 3D, esquiva obstáculos, junta monedas y desbloquea personajes.</p>
+<a class="btn" href="https://claude.ai/artifact/TyHrSY59uZjJD2eCmYgvuy">Jugar ahora</a>
+<span class="small">Funciona en el ordenador y en el móvil. Versión beta.</span>
+</header>
+<main>
+<section>
+<h2 id="que">Qué encontrarás</h2>
+<div class="grid">
+<div class="card"><b>108</b><h3>Niveles</h3><p>Cada uno es más largo y más rápido. Se desbloquean de uno en uno.</p></div>
+<div class="card"><b>37</b><h3>Personajes</h3><p>Desde el corredor rojo hasta el Rey dorado, con corona y capa.</p></div>
+<div class="card"><b>6</b><h3>Obstáculos</h3><p>Cajas, barreras, vigas, pinchos, coches y barriles rodantes.</p></div>
+<div class="card"><b>3</b><h3>Poderes</h3><p>Imán de monedas, escudo y monedas dobles.</p></div>
+</div>
+</section>
+<section>
+<h2 id="mundos">Mundos</h2><p class="lead">Seis escenarios distintos. Después se repiten con otros colores hasta llegar al nivel 108.</p>
+<div class="grid">
+<div class="w" style="background:#4f8f4a">1. Bosque<small>Meta: 300 m</small></div>
+<div class="w" style="background:#6b7078">2. Ciudad<small>Meta: 450 m</small></div>
+<div class="w" style="background:#b8863b">3. Desierto<small>Meta: 600 m</small></div>
+<div class="w" style="background:#5a8fb8">4. Nieve<small>Meta: 750 m</small></div>
+<div class="w" style="background:#3a2a80">5. Neón<small>Meta: 900 m, de noche</small></div>
+<div class="w" style="background:#8a2a14">6. Volcán<small>Meta: 1100 m, de noche</small></div>
+</div>
+</section>
+<section>
+<h2 id="obstaculos">Obstáculos</h2><p class="lead">Cada nivel trae más tipos. Aprende a superar cada uno.</p>
+<div class="grid">
+<div class="card"><span class="tag">Desde el nivel 1</span><h3>Cajas</h3><p>Cambia de carril para esquivarlas.</p></div>
+<div class="card"><span class="tag">Desde el nivel 1</span><h3>Barreras bajas</h3><p>Ocupan todos los carriles. Hay que saltarlas.</p></div>
+<div class="card"><span class="tag">Desde el nivel 2</span><h3>Vigas altas</h3><p>No se pueden saltar. Deslízate por debajo.</p></div>
+<div class="card"><span class="tag">Desde el nivel 3</span><h3>Pinchos</h3><p>Esquívalos o salta por encima.</p></div>
+<div class="card"><span class="tag">Desde el nivel 4</span><h3>Coches</h3><p>Vienen más rápido que el resto. Cambia de carril o salta.</p></div>
+<div class="card"><span class="tag">Desde el nivel 5</span><h3>Barriles rodantes</h3><p>Llegan rápido y por sorpresa. Esquívalos o sáltalos.</p></div>
+</div>
+</section>
+<section>
+<h2 id="poderes">Poderes</h2><p class="lead">Aparecen como esferas de colores en el camino.</p>
+<div class="grid">
+<div class="card"><h3 style="color:#ff4d6d">Imán</h3><p>Atrae las monedas cercanas durante 8 segundos.</p></div>
+<div class="card"><h3 style="color:#2aa8d8">Escudo</h3><p>Te protege de un choque. Después se rompe.</p></div>
+<div class="card"><h3 style="color:#3aa83a">Monedas x2</h3><p>Cada moneda vale el doble durante 10 segundos.</p></div>
+</div>
+</section>
+<section>
+<h2 id="personajes">Personajes</h2><p class="lead">Estos son algunos. Hay 37 en total y se desbloquean con monedas.</p>
+<div class="chars">
+<div class="ch"><i style="background:#d23c32"></i>Rojo</div>
+<div class="ch"><i style="background:#20232b"></i>Ninja</div>
+<div class="ch"><i style="background:#e9edf2;border:2px solid var(--line)"></i>Astronauta</div>
+<div class="ch"><i style="background:#f2b705"></i>Rey dorado</div>
+<div class="ch"><i style="background:#8f9aa8"></i>Robot</div>
+<div class="ch"><i style="background:#4de28a"></i>Alienígena</div>
+<div class="ch"><i style="background:#2f8a4a"></i>Dragón</div>
+<div class="ch"><i style="background:#ff7a1a"></i>Fénix</div>
+</div>
+</section>
+<section id="tienda">
+<h2>Tienda de personajes</h2><p class="lead">Los precios son en monedas del juego. Las monedas se ganan jugando y los personajes se desbloquean dentro del juego. Aquí puedes ver cuáles te alcanzan con las monedas que tengas.</p>
+<div class="shopbar"><label>Mis monedas<input id="mc" type="number" min="0" value="0" inputmode="numeric"></label>
+<div id="flt"><button data-f="all" class="on">Todos</button><button data-f="b">Hasta 300</button><button data-f="m">De 301 a 1000</button><button data-f="p">Más de 1000</button></div></div>
+<div class="shop" id="shop"></div>
+<p style="text-align:center"><a class="btn" href="https://claude.ai/artifact/TyHrSY59uZjJD2eCmYgvuy">Ir al juego a desbloquearlos</a></p>
+</section>
+<section>
+<details><summary>Ver los 37 personajes y lo que cuestan</summary><p>Gratis: Rojo. Con monedas: Corredora 20, Gorra azul 35, Ninja 60, Astronauta 100, Rey dorado 150, Robot 220, Diablillo 300, Gatito 350, Lobo 400, Ángel 450, Mago 500, Punk 550, Detective 600, Agente 650, DJ neón 700, Vaquero 750, Pirata 800, Soldado 850, Bombero 900, Doctor 950, Hada 1000, Fantasma 1050, Zombi 1100, Samurái 1200, Alienígena 1300, Vikingo 1400, Cíborg 1600, Bruja 1800, Chef 1900, Hielo 2000, Piloto 2100, Dragón 2300, Gladiador 2400, Pantera 2600, Fénix 2800 y Fútbol Isaac 1.000.000.</p></details>
+</section>
+<section>
+<h2 id="como">Cómo se juega</h2>
+<div class="keys">
+<div class="card"><h3>En el ordenador</h3><p><kbd>←</kbd> <kbd>→</kbd> o <kbd>A</kbd> <kbd>D</kbd> para cambiar de carril.<br><kbd>↑</kbd> o <kbd>Espacio</kbd> para saltar, y otra vez para el doble salto.<br><kbd>↓</kbd> o <kbd>S</kbd> para deslizarte.</p></div>
+<div class="card"><h3>En el móvil</h3><p>Desliza el dedo hacia la izquierda o la derecha para moverte, hacia arriba para saltar y hacia abajo para deslizarte.</p></div>
+<div class="card"><h3>Tutorial</h3><p>La primera vez que juegues, un tutorial te enseña todo paso a paso.</p></div>
+</div>
+</section>
+<section>
+<h2>Consejos para ganar</h2>
+<div class="grid">
+<div class="card"><h3>Haz el tutorial</h3><p>Son un par de minutos y te enseña todo lo básico.</p></div>
+<div class="card"><h3>Mira lejos</h3><p>Fija la vista en lo que viene, no en tu personaje.</p></div>
+<div class="card"><h3>Doble salto</h3><p>Puedes saltar otra vez en el aire. Si pulsas abajo en el aire, caes rápido.</p></div>
+<div class="card"><h3>Guarda el escudo</h3><p>Recógelo cuando puedas: te salva de un choque.</p></div>
+</div>
+</section>
+<section>
+<h2 id="faq">Preguntas</h2>
+<details><summary>¿Se guarda mi progreso?</summary><p>Sí, en el navegador que uses: monedas, personajes y niveles desbloqueados. Si borras los datos del navegador o juegas en otro dispositivo, empiezas de nuevo.</p></details>
+<details><summary>¿Funciona en el móvil?</summary><p>Sí. Se controla deslizando el dedo por la pantalla.</p></details>
+<details><summary>¿Cómo consigo monedas?</summary><p>Recogiéndolas por el camino. Al terminar un nivel, ganas además un bonus.</p></details>
+<details><summary>¿Qué significa beta?</summary><p>Que es una versión de prueba. Puede tener fallos y se va mejorando.</p></details>
+</section>
+<section class="end">
+<h2>¿Preparado para correr?</h2>
+<a class="btn" href="https://claude.ai/artifact/TyHrSY59uZjJD2eCmYgvuy">Jugar ahora</a>
+</section>
+</main>
+<footer>Corre y salta 2, juego beta hecho con mucha imaginación.</footer>
+<script>
+const C=[['Rojo','d23c32',0],['Corredora','ff7ab8',20],['Gorra azul','2f6fd6',35],['Ninja','20232b',60],['Astronauta','e9edf2',100],['Rey dorado','f2b705',150],['Robot','8f9aa8',220],['Diablillo','8e1b1b',300],['Gatito','f0a860',350],['Lobo','707a88',400],['Ángel','ffffff',450],['Mago','5b3fa0',500],['Punk','222222',550],['Detective','8a6a45',600],['Agente','111111',650],['DJ neón','2de2ff',700],['Vaquero','3a6ea5',750],['Pirata','7a2a2a',800],['Soldado','4b5a3a',850],['Bombero','d23c32',900],['Doctor','ffffff',950],['Hada','ff9bf0',1000],['Fantasma','eef2ff',1050],['Zombi','5a7a4a',1100],['Samurái','8e1b1b',1200],['Alienígena','4de28a',1300],['Vikingo','6a4a2a',1400],['Cíborg','3a4452',1600],['Bruja','3a1a5a',1800],['Chef','ffffff',1900],['Hielo','7ad0ff',2000],['Piloto','5a6a7a',2100],['Dragón','2f8a4a',2300],['Gladiador','b07a3a',2400],['Pantera','1a1a22',2600],['Fénix','ff7a1a',2800],['Fútbol Isaac','ffffff',1000000]];
+let f='all';const box=document.getElementById('shop'),mc=document.getElementById('mc');
+function draw(){const m=+mc.value||0;box.innerHTML='';C.forEach(([n,c,p])=>{const k=p<=300?'b':p<=1000?'m':'p';if(f!=='all'&&f!==k)return;const ok=m>=p,d=document.createElement('div');d.className='sc'+(ok?' ok':'');d.innerHTML='<i style="background:#'+c+'"></i><b>'+n+'</b><span class="pr">'+(p?p.toLocaleString('es-ES')+' monedas':'Gratis')+'</span><small>'+(ok?'Te alcanza':'Te faltan '+(p-m).toLocaleString('es-ES'))+'</small>';box.append(d)})}
+mc.oninput=draw;document.querySelectorAll('#flt button').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('#flt button').forEach(x=>x.classList.toggle('on',x===b));draw()});draw();
+</script>
+</body>
+</html>
